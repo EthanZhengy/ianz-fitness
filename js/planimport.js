@@ -293,7 +293,7 @@ function bindPlanImport() {
     if (!b || pim.busy) return;
     if (b.dataset.pimRm !== undefined) { pim.text = $('#pimText').value; pim.files.splice(Number(b.dataset.pimRm), 1); drawPlanImport(); }
     else if (b.dataset.pimGo !== undefined) runPlanImport();
-    else if (b.dataset.pimPrompt !== undefined) copyText(PLAN_PROMPT, '已复制，粘贴给 AI，再把训练计划一起发过去');
+    else if (b.dataset.pimPrompt !== undefined) copyText(isEn() ? PLAN_PROMPT.split('\n').map(tr).join('\n') : PLAN_PROMPT, '已复制，粘贴给 AI，再把训练计划一起发过去');
     else if (b.dataset.pimJson !== undefined) {
       pim.json = $('#pimJson').value;
       pim.err = '';

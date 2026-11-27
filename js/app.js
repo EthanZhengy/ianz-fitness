@@ -71,6 +71,7 @@ captureInvite();
   const off = (state.appearance || {}).splash === false;
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, off ? 0 : Math.max(0, 1300 - performance.now()));
 })();
+startI18n();
 cloudInit();
 restoreSession();
 render();

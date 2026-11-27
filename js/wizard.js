@@ -119,7 +119,7 @@ function renderWizard() {
   let body = '';
   switch (stepId()) {
     case 'welcome':
-      body = `<div class="hero-big">🏋️</div>
+      body = `<div class="row" style="justify-content:flex-end" data-noi18n>${chip(isEn() ? '中文' : 'English', `data-lang="${isEn() ? 'zh' : 'en'}"`, false)}</div><div class="hero-big">🏋️</div>
         <h2>欢迎使用 Ianz Fitness</h2>
         <p>回答几个问题（约 2 分钟），我会根据你的身体数据、最大重量、伤病和器械情况，生成：</p>
         <ul class="tips"><li>力量训练计划（5/3/1、Ian 力量举、Mike 卧推增力计划，或导入你自己的计划），每一组都算好具体重量</li>

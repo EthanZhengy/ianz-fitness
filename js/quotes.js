@@ -93,7 +93,10 @@ function lookHtml() {
   Object.keys(FONTS).forEach(loadFontCss); // so each option previews in its own face
   const c = quoteCfg();
   const hiddenN = c.hidden.length;
-  return `<div class="card"><h2>外观</h2>
+  return `<div class="card"><h2>语言 Language</h2>
+      <div class="chips" data-noi18n>${chip('中文', 'data-lang="zh"', !isEn())}${chip('English', 'data-lang="en"', isEn())}</div>
+      <p class="muted small">English 模式会把 App 的界面翻译成英文；你和朋友自己写的内容保持原样。</p></div>
+    <div class="card"><h2>外观</h2>
       <label>显示模式</label>
       <div class="chips">${[['dark', '暗色调'], ['light', '亮色调'], ['auto', '跟随系统']].map(([k, l]) => chip(l, `data-look-mode="${k}"`, (a.mode || 'dark') === k)).join('')}</div>
       <label>主题色</label>
